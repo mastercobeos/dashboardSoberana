@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Comercial Maestro — PowerMe y Solarama</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="header-main">
+    <div class="brand">
+      <div class="brand-mark">SS</div>
+      <div><div class="brand-name">Catálogo Comercial Maestro</div><div class="brand-sub">PowerMe · Solarama · mercado · rentabilidad</div></div>
+    </div>
+    <div class="header-search"><input id="globalSearch" placeholder="Buscar producto, familia, panel, batería o paquete..."><span class="search-icon">⌕</span></div>
+    <div class="header-actions">
+      <button class="top-btn" onclick="exportJSON()">Exportar JSON</button>
+      <button class="top-btn" onclick="document.getElementById('importFile').click()">Importar</button>
+      <input id="importFile" class="hidden" type="file" accept=".json" onchange="importJSON(event)">
+    </div>
+  </div>
+  <nav class="nav-tabs" id="mainNav">
+    <button class="nav-tab active" data-view="dashboard">Dashboard</button>
+    <button class="nav-tab" data-view="products">Productos</button>
+    <button class="nav-tab" data-view="packages">Paquetes</button>
+    <button class="nav-tab" data-view="builder">Constructor</button>
+    <button class="nav-tab" data-view="compatibility">Compatibilidad</button>
+    <button class="nav-tab" data-view="projects">Proyectos</button>
+    <button class="nav-tab" data-view="config">Configuración</button>
+  </nav>
+</header>
+
+<main class="main">
+  <section id="view-dashboard" class="view active"></section>
+  <section id="view-products" class="view"></section>
+  <section id="view-packages" class="view"></section>
+  <section id="view-builder" class="view"></section>
+  <section id="view-compatibility" class="view"></section>
+  <section id="view-projects" class="view"></section>
+  <section id="view-config" class="view"></section>
+</main>
+
+<div id="modal" class="modal-backdrop" onclick="closeModalBackdrop(event)">
+  <div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="modal-close" onclick="closeModal()">×</button></div><div id="modalBody" class="modal-body"></div></div>
+</div>
+<div id="toast" class="toast"></div>
+
+
+<script src="assets/js/catalog-data.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
